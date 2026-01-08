@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Übungsblatt – Gravitation & Kreisbewegung (Selbstkontrolle)</title>
+
+  <!-- MathJax für saubere Formeln -->
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] },
+      options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code','select','option'] }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+  <style>
+    :root{ --ink:#111; --muted:#444; --line:#cfcfcf; --bg:#fff; --ok:#0a7a2f; --bad:#b00020; --hint:#0b5394; }
+    body{ font-family: Arial, sans-serif; margin: 24px; color: var(--ink); background: var(--bg); }
+    .wrap{ max-width: 900px; margin: 0 auto; }
+    h1{ font-size: 20px; margin: 0 0 6px; }
+    .sub{ font-size: 12px; color: var(--muted); margin-bottom: 14px; line-height: 1.35; }
+    .topbar{
+      border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-bottom: 12px;
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between;
+    }
+    .pill{ border:1px solid var(--line); border-radius: 999px; padding: 6px 10px; font-size: 12px; }
+    .card{ border: 1px solid var(--line); border-radius: 8px; padding: 14px; margin: 12px 0; }
+    .card h2{ font-size: 16px; margin: 0 0 8px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;}
+    .pts{ font-size: 12px; color: var(--muted); }
+    .q{ margin: 10px 0 8px; }
+    .options{ margin: 8px 0 0 0; padding-left: 0; list-style: none; }
+    .options li{ margin: 6px 0; }
+    label{ cursor:pointer; }
+    button{
+      margin-top: 10px; padding: 8px 10px; border:1px solid var(--line); border-radius: 6px;
+      background:#f6f6f6; cursor:pointer;
+    }
+    button:active{ transform: translateY(1px); }
+    .feedback{ margin-top: 10px; font-size: 13px; }
+    .ok{ color: var(--ok); font-weight: 700; }
+    .bad{ color: var(--bad); font-weight: 700; }
+    .hint{ color: var(--hint); }
+    .solution{
+      display:none; margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; font-size: 13px;
+    }
+    .solution .title{ font-weight:700; margin-bottom: 6px; }
+    .note{ font-size: 12px; color: var(--muted); margin-top: 8px; }
+    .footer{ font-size: 12px; color: var(--muted); margin-top: 14px; }
+    @media print{
+      body{ margin: 14mm; }
+      button, .topbar .pill.hideme { display:none; }
+      .solution{ display:block !important; }
+      .card{ page-break-inside: avoid; }
+    }
+  </style>
+</head>
+
+<body>
+<div class="wrap">
+
+  <h1>Übungsblatt: Gravitation &amp; Kreisbewegung – Selbstkontrolle</h1>
+  <div class="sub">
+    Formelsammlung ist erlaubt. Keine Freitexteingabe: Du wählst Antworten aus. <br>
+    Musterlösung erscheint, sobald du richtig liegst oder nach 3 falschen Versuchen.
+  </div>
+
+  <div class="topbar">
+    <div class="pill">Aufgaben: <b>7</b></div>
+    <div class="pill">Punkte gesamt: <b id="totalPts">0</b></div>
+    <div class="pill hideme">Erreicht: <b id="scorePts">0</b></div>
+    <div class="pill hideme">Fortschritt: <b id="doneCount">0</b>/7</div>
+  </div>
+
+  <!-- Aufgabe 1 -->
+  <div class="card" data-task="1" data-points="6">
+    <h2>
+      <span>Aufgabe 1 – Ortsfaktor &amp; Vergleich</span>
+      <span class="pts">/6 P</span>
+    </h2>
+
+    <div class="q">
+      Ein Körper der Masse \(m=65\,\mathrm{kg}\) hat auf einem unbekannten Planeten die Gewichtskraft \(F_G=520\,\mathrm{N}\).
+    </div>
+
+    <div class="q"><b>1a)</b> Bestimme den Ortsfaktor \(g_x\).</div>
+    <ul class="options">
+      <li><label><input type="radio" name="t1a" value="A"> \(g_x = 0{,}125\,\mathrm{N/kg}\)</label></li>
+      <li><label><input type="radio" name="t1a" value="B"> \(g_x = 8{,}0\,\mathrm{N/kg}\)</label></li>
+      <li><label><input type="radio" name="t1a" value="C"> \(g_x = 65\,\mathrm{N/kg}\)</label></li>
+      <li><label><input type="radio" name="t1a" value="D"> \(g_x = 520\,\mathrm{N/kg}\)</label></li>
+    </ul>
+
+    <div class="q"><b>1b)</b> Vergleiche \(g_x\) mit der Erde: \(\frac{g_x}{g_E}\) (mit \(g_E\approx 9{,}81\,\mathrm{N/kg}\)).</div>
+    <ul class="options">
+      <li><label><input type="radio" name="t1b" value="A"> \(\frac{g_x}{g_E}\approx 0{,}82\)</label></li>
+      <li><label><input type="radio" name="t1b" value="B"> \(\frac{g_x}{g_E}\approx 1{,}63\)</label></li>
+      <li><label><input type="radio" name="t1b" value="C"> \(\frac{g_x}{g_E}\approx 0{,}16\)</label></li>
+      <li><label><input type="radio" name="t1b" value="D"> \(\frac{g_x}{g_E}\approx 8{,}0\)</label></li>
+    </ul>
+
+    <button type="button" class="checkBtn">Antwort prüfen</button>
+    <div class="feedback"></div>
+
+    <div class="solution">
+      <div class="title">Musterlösung</div>
+      \[
+        g_x=\frac{F_G}{m}=\frac{520\,\mathrm{N}}{65\,\mathrm{kg}}=8{,}0\,\mathrm{N/kg}
+      \]
+      \[
+        \frac{g_x}{g_E}=\frac{8{,}0}{9{,}81}\approx 0{,}815\approx 0{,}82
+      \]
+      <div class="note">Ergebnis mit Einheit angeben.</div>
+    </div>
+  </div>
+
+  <!-- Aufgabe 2 -->
+  <div class="card" data-task="2" data-points="6">
+    <h2>
+      <span>Aufgabe 2 – Aussagen einordnen</span>
+      <span class="pts">/6 P</span>
+    </h2>
+
+    <div class="q">Entscheide jeweils <b>richtig</b> oder <b>falsch</b>.</div>
+
+    <div class="q"><b>2a)</b> „Die Masse eines Körpers wird auf dem Mond kleiner.“</div>
+    <ul class="options">
+      <li><label><input type="radio" name="t2a" value="A"> richtig</label></li>
+      <li><label><input type="radio" name="t2a" value="B"> falsch</label></li>
+    </ul>
+
+    <div class="q"><b>2b)</b> „Die Gewichtskraft eines Körpers hängt vom Ort ab.“</div>
+    <ul class="options">
+      <li><label><input type="radio" name="t2b" value="A"> richtig</label></li>
+      <li><label><input type="radio" name="t2b" value="B"> falsch</label></li>
+    </ul>
+
+    <div class="q"><b>2c)</b> „Der Ortsfaktor ist eine Eigenschaft des Körpers.“</div>
+    <ul class="options">
+      <li><label><input type="radio" name="t2c" value="A"> richtig</label></li>
+      <li><label><input type="radio" name="t2c" value="B"> falsch</label></li>
+    </ul>
+
+    <button type="button" class="checkBtn">Antwort prüfen</button>
+    <div class="feedback"></div>
+
+    <div class="solution">
+      <div class="title">Musterlösung</div>
+      <ul>
+        <li>2a) <b>falsch</b> – Masse ist ortsunabhängig.</li>
+        <li>2b) <b>richtig</b> – Gewichtskraft hängt von \(g\) ab.</li>
+        <li>2c) <b>falsch</b> – \(g\) ist Eigenschaft des Feldes/Ortes, nicht des Körpers.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Aufgabe 3 -->
+  <div class="card" data-task="3" data-points="6">
+    <h2>
+      <span>Aufgabe 3 – Gravitationskraft</span>
+      <span class="pts">/6 P</span>
+    </h2>
+
+    <div class="q">
+      Zwei Körper mit \(m_1=600\,\mathrm{kg}\) und \(m_2=1200\,\mathrm{kg}\) befinden sich im Abstand \(r=3{,}0\,\mathrm{m}\).
+      (Nutze \(G\) aus der Formelsammlung.)
+    </div>
+
+    <div class="q"><b>3a)</b> Wie groß ist \(F_G\)?</div>
+    <ul class="options">
+      <li><label><input type="radio" name="t3a" value="A"> \(F_G \approx 5{,}3\cdot 10^{-6}\,\mathrm{N}\)</label></li>
+      <li><label><input type="radio" name="t3a" value="B"> \(F_G \approx 5{,}3\cdot 10^{-3}\,\mathrm{N}\)</label></li>
+      <li><label><input type="radio" name="t3a" value="C"> \(F_G \approx 5{,}3\cdot 10^{2}\,\mathrm{N}\)</label></li>
+      <li><label><input type="radio" name="t3a" value="D"> \(F_G \approx 5{,}3\cdot 10^{-10}\,\mathrm{N}\)</label></li>
+    </ul>
+
+    <div class="q"><b>3b)</b> Der Abstand wird verdoppelt. Was passiert mit \(F_G\)?</div>
+    <ul class="options">
+      <li><label><input type="radio" name="t3b" value="A"> \(F_G\) wird doppelt so groß</label></li>
+      <li><label><input type="radio" name="t3b" value="B"> \(F_G\) wird viermal so groß</label></li>
+      <li><label><input type="radio" name="t3b" value="C"> \(F_G\) wird halb so groß</label></li>
+      <li><label><input type="radio" name="t3b" value="D"> \(F_G\) wird viermal so klein</label></li>
+    </ul>
+
+    <button type="button" class="checkBtn">Antwort prüfen</button>
+    <div class="feedback"></div>
+
+    <div class="solution">
+      <div class="title">Musterlösung</div>
+      \[
+        F_G = G\,\frac{m_1 m_2}{r^2}
+        = 6{,}67\cdot 10^{-11}\,\frac{600\cdot 1200}{(3{,}0)^2}\,\mathrm{N}
+        \approx 5{,}3\cdot 10^{-6}\,\mathrm{N}
+      \]
+      Bei \(r\to 2r\) gilt \(F_G\propto \frac{1}{r^2}\Rightarrow F_G\) wird \(\frac{1}{4}\) so groß.
+    </div>
+  </div>
+
+  <!-- Aufgabe 4 -->
+  <div class="card" data-task="4" data-points="6">
+    <h2>
+      <span>Aufgabe 4 – Feldstärke &amp; Gewichtskraft</span>
+      <span class="pts">/6 P</span>
+    </h2>
+
+    <div class="q">
+      Ein Mond hat \(M=4{,}8\cdot 10^{22}\,\mathrm{kg}\) und \(R=1{,}6\cdot 10^{6}\,\mathrm{m}\).
+      (Nutze \(G\) aus der Formelsammlung.)
+    </div>
+
+    <div class="q"><b>4a)</b> Bestimme die Gravitationsfeldstärke \(g\) an der Oberfläche.</div>
+    <ul class="options">
+      <li><label><input type="radio" name="t4a" value="A"> \(g \approx 0{,}125\,\mathrm{N/kg}\)</label></li>
+      <li><label><input type="radio" name="t4a" value="B"> \(g \approx 1{,}25\,\mathrm{N/kg}\)</label></li>
+      <li><label><input type="radio" name="t4a" value="C"> \(g \approx 12{,}5\,\mathrm{N/kg}\)</label></li>
+      <li><label><input type="radio" name="t4a" value="D"> \(g \approx 9{,}81\,\mathrm{N/kg}\)</label></li>
+    </ul>
+
+    <div class="q"><b>4b)</b> Bestimme die Gewichtskraft einer Person mit \(m=70\,\mathrm{kg}\) auf diesem Mond.</div>
+    <ul class="options">
+      <li><label><input type="radio" name="t4b" value="A"> \(F_G \approx 87{,}5\,\mathrm{N}\)</label></li>
+      <li><label><input type="radio" name="t4b" value="B"> \(F_G \approx 686\,\mathrm{N}\)</label></li>
+      <li><label><input type="radio" name="t4b" value="C"> \(F_G \approx 560\,\mathrm{N}\)</label></li>
+      <li><label><input type="radio" name="t4b" value="D"> \(F_G \approx 7000\,\mathrm{N}\)</label></li>
+    </ul>
+
+    <button type="button" class="checkBtn">Antwort prüfen</button>
+    <div class="feedback"></div>
+
+    <div class="solution">
+      <div class="title">Musterlösung</div>
+      \[
+        g = G\,\frac{M}{R^2}
+        = 6{,}67\cdot 10^{-11}\,\frac{4{,}8\cdot 10^{22}}{(1{,}6\cdot 10^{6})^2}\,\mathrm{N/kg}
+        \approx 1{,}25\,\mathrm{N/kg}
+      \]
+      \[
+        F_G = m\cdot g = 70\,\mathrm{kg}\cdot 1{,}25\,\mathrm{N/kg}\approx 87{,}5\,\mathrm{N}
+      \]
+    </div>
+  </div>
+
+  <!-- Aufgabe 5 -->
+  <div class="card" data-task="5" data-points="4">
+    <h2>
+      <span>Aufgabe 5 – Aussage bewerten</span>
+      <span class="pts">/4 P</span>
+    </h2>
+
+    <div class="q">
+      Bewerte die Aussage:
+      <br><i>„Wenn ein Satellit in eine Bahn mit doppelt so großem Bahnradius wechselt, verdoppelt sich auch seine Umlaufzeit.“</i>
+    </div>
+
+    <ul class="options">
+      <li><label><input type="radio" name="t5" value="A"> richtig</label></li>
+      <li><label><input type="radio" name="t5" value="B"> falsch</label></li>
+    </ul>
+
+    <button type="button" class="checkBtn">Antwort prüfen</button>
+    <div class="feedback"></div>
+
+    <div class="solution">
+      <div class="title">Musterlösung</div>
+      <b>Falsch.</b> Für Kreisbahnen gilt \(T\propto r^{3/2}\). Bei \(r\to 2r\) folgt:
+      \[
+        \frac{T_2}{T_1}=2^{3/2}\approx 2{,}83
+      \]
+      Also nicht Verdopplung.
+    </div>
+  </div>
+
+  <!-- Aufgabe 6 -->
+  <div class="card" data-task="6" data-points="6">
+    <h2>
+      <span>Aufgabe 6 – Kreisbahn: Zeit &amp; Geschwindigkeit</span>
+      <span class="pts">/6 P</span>
+    </h2>
+
+    <div class="q">
+      Ein Satellit bewegt sich auf einer Kreisbahn mit \(r=7{,}0\cdot 10^{6}\,\mathrm{m}\) und \(T=1{,}8\,\mathrm{h}\).
+    </div>
+
+    <div class="q"><b>6a)</b> Rechne \(T\) in Sekunden um.</div>
+    <ul class="options">
+      <li><label><input type="radio" name="t6a" value="A"> \(T=648\,\mathrm{s}\)</label></li>
+      <li><label><input type="radio" name="t6a" value="B"> \(T=6480\,\mathrm{s}\)</label></li>
+      <li><label><input type="radio" name="t6a" value="C"> \(T=10800\,\mathrm{s}\)</label></li>
+      <li><label><input type="radio" name="t6a" value="D"> \(T=3600\,\mathrm{s}\)</label></li>
+    </ul>
+
+    <div class="q"><b>6b)</b> Berechne die Bahngeschwindigkeit \(v\).</div>
+    <ul class="options">
+      <li><label><input type="radio" name="t6b" value="A"> \(v\approx 6{,}79\cdot 10^{3}\,\mathrm{m/s}\)</label></li>
+      <li><label><input type="radio" name="t6b" value="B"> \(v\approx 6{,}79\cdot 10^{2}\,\mathrm{m/s}\)</label></li>
+      <li><label><input type="radio" name="t6b" value="C"> \(v\approx 6{,}79\cdot 10^{4}\,\mathrm{m/s}\)</label></li>
+      <li><label><input type="radio" name="t6b" value="D"> \(v\approx 2{,}00\cdot 10^{3}\,\mathrm{m/s}\)</label></li>
+    </ul>
+
+    <button type="button" class="checkBtn">Antwort prüfen</button>
+    <div class="feedback"></div>
+
+    <div class="solution">
+      <div class="title">Musterlösung</div>
+      \[
+        T=1{,}8\,\mathrm{h}=1{,}8\cdot 3600\,\mathrm{s}=6480\,\mathrm{s}
+      \]
+      \[
+        v=\frac{2\pi r}{T}=\frac{2\pi\cdot 7{,}0\cdot 10^6}{6480}\,\mathrm{m/s}\approx 6{,}79\cdot 10^3\,\mathrm{m/s}
+      \]
+    </div>
+  </div>
+
+  <!-- Aufgabe 7 -->
+  <div class="card" data-task="7" data-points="4">
+    <h2>
+      <span>Aufgabe 7 – Plausibilität einordnen</span>
+      <span class="pts">/4 P</span>
+    </h2>
+
+    <div class="q">
+      Eine Schülerin berechnet für einen <b>Mond</b> eine Gravitationsfeldstärke von \(g=18\,\mathrm{N/kg}\).
+      Ordne den Wert ein: plausibel oder nicht plausibel?
+    </div>
+
+    <ul class="options">
+      <li><label><input type="radio" name="t7" value="A"> plausibel</label></li>
+      <li><label><input type="radio" name="t7" value="B"> nicht plausibel</label></li>
+    </ul>
+
+    <button type="button" class="checkBtn">Antwort prüfen</button>
+    <div class="feedback"></div>
+
+    <div class="solution">
+      <div class="title">Musterlösung</div>
+      <b>Nicht plausibel</b> (für einen typischen Mond): \(18\,\mathrm{N/kg}\) liegt deutlich über dem Erdwert (\(\approx 9{,}81\,\mathrm{N/kg}\)).
+      Dafür wäre ein sehr massereicher/kompakter Himmelskörper nötig – das passt meist nicht zu „Mond“.
+    </div>
+  </div>
+
+  <div class="footer">
+    Tipp: Du kannst das Blatt auch als PDF speichern: <b>Strg+P</b> → „Als PDF speichern“.
+  </div>
+
+</div>
+
+<script>
+  // ---- Setup Gesamtpunkte ----
+  const cards = Array.from(document.querySelectorAll('.card[data-task]'));
+  const totalPts = cards.reduce((s,c)=>s + Number(c.dataset.points||0), 0);
+  document.getElementById('totalPts').textContent = totalPts;
+
+  // ---- Richtige Antworten (keine Freitexte, nur MC) ----
+  // Pro Aufgabe: array von (name -> correctValue)
+  const key = {
+    1: { t1a: "B", t1b: "A" },
+    2: { t2a: "B", t2b: "A", t2c: "B" },
+    3: { t3a: "A", t3b: "D" },
+    4: { t4a: "B", t4b: "A" },
+    5: { t5:  "B" },
+    6: { t6a: "B", t6b: "A" },
+    7: { t7:  "B" }
+  };
+
+  // ---- Zustand ----
+  const state = {}; // taskId -> { attempts, done, awarded }
+  cards.forEach(c=>{
+    const id = Number(c.dataset.task);
+    state[id] = { attempts: 0, done: false, awarded: 0 };
+  });
+
+  function getSelectedValue(name){
+    const el = document.querySelector(`input[name="${name}"]:checked`);
+    return el ? el.value : null;
+  }
+
+  function lockTask(card){
+    // disable all radios & button
+    card.querySelectorAll('input[type="radio"]').forEach(r => r.disabled = true);
+    const btn = card.querySelector('.checkBtn');
+    if(btn) btn.disabled = true;
+  }
+
+  function showSolution(card){
+    const sol = card.querySelector('.solution');
+    if(sol) sol.style.display = 'block';
+    if(window.MathJax && window.MathJax.typesetPromise){
+      MathJax.typesetPromise([card]).catch(()=>{});
+    }
+  }
+
+  function updateTop(){
+    const done = Object.values(state).filter(s=>s.done).length;
+    const score = Object.values(state).reduce((sum,s)=>sum + s.awarded, 0);
+    document.getElementById('doneCount').textContent = String(done);
+    document.getElementById('scorePts').textContent = String(score);
+  }
+
+  function checkTask(card){
+    const taskId = Number(card.dataset.task);
+    const points = Number(card.dataset.points || 0);
+    const fb = card.querySelector('.feedback');
+
+    if(state[taskId].done) return;
+
+    // Check if all required radios selected
+    const required = Object.keys(key[taskId]);
+    const missing = required.filter(n => getSelectedValue(n) === null);
+    if(missing.length){
+      fb.innerHTML = `<span class="hint">Bitte alle Teilantworten auswählen.</span>`;
+      return;
+    }
+
+    // Evaluate correctness
+    const wrong = [];
+    required.forEach(n=>{
+      const got = getSelectedValue(n);
+      const exp = key[taskId][n];
+      if(got !== exp) wrong.push(n);
+    });
+
+    if(wrong.length === 0){
+      // correct -> award full points
+      state[taskId].done = true;
+      state[taskId].awarded = points;
+      fb.innerHTML = `<span class="ok">Richtig.</span> Punkte: <b>${points}</b>`;
+      showSolution(card);
+      lockTask(card);
+      updateTop();
+      return;
+    }
+
+    // wrong attempt
+    state[taskId].attempts += 1;
+
+    if(state[taskId].attempts >= 3){
+      state[taskId].done = true;
+      state[taskId].awarded = 0;
+      fb.innerHTML = `<span class="bad">Leider falsch.</span> 3 Fehlversuche erreicht – Musterlösung wird angezeigt.`;
+      showSolution(card);
+      lockTask(card);
+      updateTop();
+    } else {
+      const left = 3 - state[taskId].attempts;
+      fb.innerHTML = `<span class="bad">Falsch.</span> Noch <b>${left}</b> Versuch(e) bis zur Musterlösung.`;
+    }
+  }
+
+  // bind buttons
+  cards.forEach(card=>{
+    const btn = card.querySelector('.checkBtn');
+    btn.addEventListener('click', ()=>checkTask(card));
+  });
+
+  updateTop();
+</script>
+</body>
+</html>
