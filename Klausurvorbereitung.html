@@ -17,7 +17,7 @@
   <style>
     :root{ --ink:#111; --muted:#444; --line:#cfcfcf; --bg:#fff; --ok:#0a7a2f; --bad:#b00020; --hint:#0b5394; }
     body{ font-family: Arial, sans-serif; margin: 24px; color: var(--ink); background: var(--bg); }
-    .wrap{ max-width: 900px; margin: 0 auto; }
+    .wrap{ max-width: 920px; margin: 0 auto; }
     h1{ font-size: 20px; margin: 0 0 6px; }
     .sub{ font-size: 12px; color: var(--muted); margin-bottom: 14px; line-height: 1.35; }
     .topbar{
@@ -61,15 +61,15 @@
 
   <h1>Übungsblatt: Gravitation &amp; Kreisbewegung – Selbstkontrolle</h1>
   <div class="sub">
-    Formelsammlung ist erlaubt. Keine Freitexteingabe: Du wählst Antworten aus. <br>
-    Musterlösung erscheint, sobald du richtig liegst oder nach 3 falschen Versuchen.
+    Formelsammlung ist erlaubt. Du wählst Antworten aus (keine Freitexteingabe). <br>
+    Musterlösung erscheint, sobald du richtig liegst oder nach <b>3</b> falschen Versuchen.
   </div>
 
   <div class="topbar">
-    <div class="pill">Aufgaben: <b>7</b></div>
+    <div class="pill">Aufgaben: <b id="taskTotal">8</b></div>
     <div class="pill">Punkte gesamt: <b id="totalPts">0</b></div>
     <div class="pill hideme">Erreicht: <b id="scorePts">0</b></div>
-    <div class="pill hideme">Fortschritt: <b id="doneCount">0</b>/7</div>
+    <div class="pill hideme">Fortschritt: <b id="doneCount">0</b>/<span id="doneTotal">8</span></div>
   </div>
 
   <!-- Aufgabe 1 -->
@@ -103,14 +103,22 @@
     <div class="feedback"></div>
 
     <div class="solution">
-      <div class="title">Musterlösung</div>
-      \[
-        g_x=\frac{F_G}{m}=\frac{520\,\mathrm{N}}{65\,\mathrm{kg}}=8{,}0\,\mathrm{N/kg}
-      \]
-      \[
-        \frac{g_x}{g_E}=\frac{8{,}0}{9{,}81}\approx 0{,}815\approx 0{,}82
-      \]
-      <div class="note">Ergebnis mit Einheit angeben.</div>
+      <div class="title">Musterlösung (detailliert)</div>
+      <ol>
+        <li>Grundzusammenhang: \(\;F_G=m\cdot g\).</li>
+        <li>Nach \(g\) umstellen: \(\;g=\dfrac{F_G}{m}\).</li>
+        <li>Einsetzen:
+          \[
+            g_x=\frac{520\,\mathrm{N}}{65\,\mathrm{kg}}=8{,}0\,\mathrm{N/kg}
+          \]
+        </li>
+        <li>Vergleich mit Erde:
+          \[
+            \frac{g_x}{g_E}=\frac{8{,}0}{9{,}81}\approx 0{,}815\approx 0{,}82
+          \]
+        </li>
+      </ol>
+      <div class="note">Wichtig: Einheit für \(g\) ist \(\mathrm{N/kg}\) (oder \(\mathrm{m/s^2}\)).</div>
     </div>
   </div>
 
@@ -145,11 +153,11 @@
     <div class="feedback"></div>
 
     <div class="solution">
-      <div class="title">Musterlösung</div>
+      <div class="title">Musterlösung (detailliert)</div>
       <ul>
-        <li>2a) <b>falsch</b> – Masse ist ortsunabhängig.</li>
-        <li>2b) <b>richtig</b> – Gewichtskraft hängt von \(g\) ab.</li>
-        <li>2c) <b>falsch</b> – \(g\) ist Eigenschaft des Feldes/Ortes, nicht des Körpers.</li>
+        <li><b>2a: falsch</b>. Die Masse \(m\) ist eine Eigenschaft des Körpers und bleibt (im Schulmodell) ortsunabhängig.</li>
+        <li><b>2b: richtig</b>. Die Gewichtskraft ist \(F_G=m\cdot g\). Weil \(g\) je nach Ort unterschiedlich ist, ist auch \(F_G\) ortsabhängig.</li>
+        <li><b>2c: falsch</b>. Der Ortsfaktor \(g\) beschreibt das Gravitationsfeld am Ort (z. B. Planet/Mond), nicht den Körper selbst.</li>
       </ul>
     </div>
   </div>
@@ -186,13 +194,32 @@
     <div class="feedback"></div>
 
     <div class="solution">
-      <div class="title">Musterlösung</div>
-      \[
-        F_G = G\,\frac{m_1 m_2}{r^2}
-        = 6{,}67\cdot 10^{-11}\,\frac{600\cdot 1200}{(3{,}0)^2}\,\mathrm{N}
-        \approx 5{,}3\cdot 10^{-6}\,\mathrm{N}
-      \]
-      Bei \(r\to 2r\) gilt \(F_G\propto \frac{1}{r^2}\Rightarrow F_G\) wird \(\frac{1}{4}\) so groß.
+      <div class="title">Musterlösung (detailliert)</div>
+      <ol>
+        <li>Formel:
+          \[
+            F_G = G\,\frac{m_1 m_2}{r^2}
+          \]
+        </li>
+        <li>Einsetzen (mit \(G=6{,}67\cdot 10^{-11}\,\mathrm{N\,m^2/kg^2}\)):
+          \[
+            F_G = 6{,}67\cdot 10^{-11}\,\frac{600\cdot 1200}{(3{,}0)^2}\,\mathrm{N}
+          \]
+          \[
+            600\cdot 1200=7{,}2\cdot 10^5,\quad (3{,}0)^2=9
+          \]
+          \[
+            F_G \approx 6{,}67\cdot 10^{-11}\cdot \frac{7{,}2\cdot 10^5}{9}\,\mathrm{N}
+            \approx 5{,}3\cdot 10^{-6}\,\mathrm{N}
+          \]
+        </li>
+        <li>Abstandsänderung: \(F_G\propto \dfrac{1}{r^2}\). Bei \(r\to 2r\) gilt:
+          \[
+            F_G'=\frac{1}{(2)^2}\,F_G=\frac{1}{4}F_G
+          \]
+          Also wird die Kraft <b>viermal so klein</b>.
+        </li>
+      </ol>
     </div>
   </div>
 
@@ -228,15 +255,33 @@
     <div class="feedback"></div>
 
     <div class="solution">
-      <div class="title">Musterlösung</div>
-      \[
-        g = G\,\frac{M}{R^2}
-        = 6{,}67\cdot 10^{-11}\,\frac{4{,}8\cdot 10^{22}}{(1{,}6\cdot 10^{6})^2}\,\mathrm{N/kg}
-        \approx 1{,}25\,\mathrm{N/kg}
-      \]
-      \[
-        F_G = m\cdot g = 70\,\mathrm{kg}\cdot 1{,}25\,\mathrm{N/kg}\approx 87{,}5\,\mathrm{N}
-      \]
+      <div class="title">Musterlösung (detailliert)</div>
+      <ol>
+        <li>Formel für Feldstärke an der Oberfläche:
+          \[
+            g = G\,\frac{M}{R^2}
+          \]
+        </li>
+        <li>Einsetzen:
+          \[
+            g = 6{,}67\cdot 10^{-11}\,\frac{4{,}8\cdot 10^{22}}{(1{,}6\cdot 10^{6})^2}\,\mathrm{N/kg}
+          \]
+          \[
+            (1{,}6\cdot 10^6)^2 = 2{,}56\cdot 10^{12}
+          \]
+          \[
+            \frac{4{,}8\cdot 10^{22}}{2{,}56\cdot 10^{12}} \approx 1{,}875\cdot 10^{10}
+          \]
+          \[
+            g \approx 6{,}67\cdot 10^{-11}\cdot 1{,}875\cdot 10^{10}\,\mathrm{N/kg}\approx 1{,}25\,\mathrm{N/kg}
+          \]
+        </li>
+        <li>Gewichtskraft:
+          \[
+            F_G=m\cdot g=70\,\mathrm{kg}\cdot 1{,}25\,\mathrm{N/kg}=87{,}5\,\mathrm{N}
+          \]
+        </li>
+      </ol>
     </div>
   </div>
 
@@ -261,53 +306,89 @@
     <div class="feedback"></div>
 
     <div class="solution">
-      <div class="title">Musterlösung</div>
-      <b>Falsch.</b> Für Kreisbahnen gilt \(T\propto r^{3/2}\). Bei \(r\to 2r\) folgt:
-      \[
-        \frac{T_2}{T_1}=2^{3/2}\approx 2{,}83
-      \]
-      Also nicht Verdopplung.
+      <div class="title">Musterlösung (detailliert)</div>
+      <p><b>Falsch.</b> Für Kreisbahnen (gleiche Zentralmasse) gilt:
+        \[
+          T \propto r^{3/2}
+        \]
+        Wenn \(r\) verdoppelt wird \((r_2=2r_1)\), dann:
+        \[
+          \frac{T_2}{T_1}=\left(\frac{r_2}{r_1}\right)^{3/2}=2^{3/2}=\sqrt{2^3}=\sqrt{8}\approx 2{,}83
+        \]
+        Also wird die Umlaufzeit etwa \(2{,}83\)-mal so groß (nicht \(2\)-mal).
+      </p>
     </div>
   </div>
 
-  <!-- Aufgabe 6 -->
+  <!-- Aufgabe 6 (B1 – knackiger) -->
   <div class="card" data-task="6" data-points="6">
     <h2>
-      <span>Aufgabe 6 – Kreisbahn: Zeit &amp; Geschwindigkeit</span>
+      <span>Aufgabe 6 – Kreisbahn: Geschwindigkeit &amp; Skalierung</span>
       <span class="pts">/6 P</span>
     </h2>
 
     <div class="q">
-      Ein Satellit bewegt sich auf einer Kreisbahn mit \(r=7{,}0\cdot 10^{6}\,\mathrm{m}\) und \(T=1{,}8\,\mathrm{h}\).
+      Ein Satellit umkreist einen Planeten auf einer Kreisbahn mit
+      \(r_1 = 7{,}0\cdot 10^{6}\,\mathrm{m}\) und \(T_1 = 1{,}6\,\mathrm{h}\).
+      <br>Für eine neue Bahn gilt \(r_2 = 2{,}25\,r_1\).
     </div>
 
-    <div class="q"><b>6a)</b> Rechne \(T\) in Sekunden um.</div>
+    <div class="q"><b>6a)</b> Bestimme \(v_1\).</div>
     <ul class="options">
-      <li><label><input type="radio" name="t6a" value="A"> \(T=648\,\mathrm{s}\)</label></li>
-      <li><label><input type="radio" name="t6a" value="B"> \(T=6480\,\mathrm{s}\)</label></li>
-      <li><label><input type="radio" name="t6a" value="C"> \(T=10800\,\mathrm{s}\)</label></li>
-      <li><label><input type="radio" name="t6a" value="D"> \(T=3600\,\mathrm{s}\)</label></li>
+      <li><label><input type="radio" name="t6a" value="A"> \(v_1\approx 7{,}64\cdot 10^3\,\mathrm{m/s}\)</label></li>
+      <li><label><input type="radio" name="t6a" value="B"> \(v_1\approx 7{,}64\cdot 10^2\,\mathrm{m/s}\)</label></li>
+      <li><label><input type="radio" name="t6a" value="C"> \(v_1\approx 7{,}64\cdot 10^4\,\mathrm{m/s}\)</label></li>
+      <li><label><input type="radio" name="t6a" value="D"> \(v_1\approx 2{,}42\cdot 10^3\,\mathrm{m/s}\)</label></li>
     </ul>
 
-    <div class="q"><b>6b)</b> Berechne die Bahngeschwindigkeit \(v\).</div>
+    <div class="q"><b>6b)</b> Bestimme den Faktor \(\dfrac{v_2}{v_1}\).</div>
     <ul class="options">
-      <li><label><input type="radio" name="t6b" value="A"> \(v\approx 6{,}79\cdot 10^{3}\,\mathrm{m/s}\)</label></li>
-      <li><label><input type="radio" name="t6b" value="B"> \(v\approx 6{,}79\cdot 10^{2}\,\mathrm{m/s}\)</label></li>
-      <li><label><input type="radio" name="t6b" value="C"> \(v\approx 6{,}79\cdot 10^{4}\,\mathrm{m/s}\)</label></li>
-      <li><label><input type="radio" name="t6b" value="D"> \(v\approx 2{,}00\cdot 10^{3}\,\mathrm{m/s}\)</label></li>
+      <li><label><input type="radio" name="t6b" value="A"> \(\dfrac{v_2}{v_1}=0{,}667\)</label></li>
+      <li><label><input type="radio" name="t6b" value="B"> \(\dfrac{v_2}{v_1}=1{,}50\)</label></li>
+      <li><label><input type="radio" name="t6b" value="C"> \(\dfrac{v_2}{v_1}=2{,}25\)</label></li>
+      <li><label><input type="radio" name="t6b" value="D"> \(\dfrac{v_2}{v_1}=0{,}444\)</label></li>
+    </ul>
+
+    <div class="q"><b>6c)</b> Bestimme den Faktor \(\dfrac{T_2}{T_1}\).</div>
+    <ul class="options">
+      <li><label><input type="radio" name="t6c" value="A"> \(\dfrac{T_2}{T_1}=2{,}25\)</label></li>
+      <li><label><input type="radio" name="t6c" value="B"> \(\dfrac{T_2}{T_1}=1{,}50\)</label></li>
+      <li><label><input type="radio" name="t6c" value="C"> \(\dfrac{T_2}{T_1}=3{,}375\)</label></li>
+      <li><label><input type="radio" name="t6c" value="D"> \(\dfrac{T_2}{T_1}=0{,}667\)</label></li>
     </ul>
 
     <button type="button" class="checkBtn">Antwort prüfen</button>
     <div class="feedback"></div>
 
     <div class="solution">
-      <div class="title">Musterlösung</div>
-      \[
-        T=1{,}8\,\mathrm{h}=1{,}8\cdot 3600\,\mathrm{s}=6480\,\mathrm{s}
-      \]
-      \[
-        v=\frac{2\pi r}{T}=\frac{2\pi\cdot 7{,}0\cdot 10^6}{6480}\,\mathrm{m/s}\approx 6{,}79\cdot 10^3\,\mathrm{m/s}
-      \]
+      <div class="title">Musterlösung (detailliert)</div>
+      <ol>
+        <li>Zeit umrechnen:
+          \[
+            T_1 = 1{,}6\,\mathrm{h} = 1{,}6\cdot 3600\,\mathrm{s} = 5760\,\mathrm{s}
+          \]
+        </li>
+        <li>Bahngeschwindigkeit auf Kreisbahn:
+          \[
+            v=\frac{2\pi r}{T}
+          \]
+          \[
+            v_1=\frac{2\pi\cdot 7{,}0\cdot 10^6}{5760}\,\mathrm{m/s}
+            \approx \frac{4{,}398\cdot 10^7}{5760}\,\mathrm{m/s}
+            \approx 7{,}64\cdot 10^3\,\mathrm{m/s}
+          \]
+        </li>
+        <li>Skalierung (gleiche Zentralmasse): \(v\propto r^{-1/2}\).
+          \[
+            \frac{v_2}{v_1}=\sqrt{\frac{r_1}{r_2}}=\sqrt{\frac{1}{2{,}25}}=\frac{1}{1{,}5}\approx 0{,}667
+          \]
+        </li>
+        <li>Skalierung der Umlaufzeit: \(T\propto r^{3/2}\).
+          \[
+            \frac{T_2}{T_1}=\left(\frac{r_2}{r_1}\right)^{3/2}=(2{,}25)^{3/2}=(\sqrt{2{,}25})^3=(1{,}5)^3=3{,}375
+          \]
+        </li>
+      </ol>
     </div>
   </div>
 
@@ -332,14 +413,103 @@
     <div class="feedback"></div>
 
     <div class="solution">
-      <div class="title">Musterlösung</div>
-      <b>Nicht plausibel</b> (für einen typischen Mond): \(18\,\mathrm{N/kg}\) liegt deutlich über dem Erdwert (\(\approx 9{,}81\,\mathrm{N/kg}\)).
-      Dafür wäre ein sehr massereicher/kompakter Himmelskörper nötig – das passt meist nicht zu „Mond“.
+      <div class="title">Musterlösung (detailliert)</div>
+      <p><b>Nicht plausibel</b> (für einen typischen Mond).</p>
+      <ul>
+        <li>Vergleich: Auf der Erde gilt \(g_E\approx 9{,}81\,\mathrm{N/kg}\).</li>
+        <li>\(18\,\mathrm{N/kg}\) ist fast doppelt so groß wie auf der Erde.</li>
+        <li>Für einen „normalen Mond“ erwartet man deutlich kleinere Werte als auf der Erde (weil Monde meist weniger Masse haben).</li>
+      </ul>
+      <div class="note">Wichtig: Plausibilität heißt nicht „exakt ausrechnen“, sondern sinnvoll vergleichen und begründen.</div>
+    </div>
+  </div>
+
+  <!-- Aufgabe 8 (A2 – schwere Rechenaufgabe) -->
+  <div class="card" data-task="8" data-points="6">
+    <h2>
+      <span>Aufgabe 8 – Masse eines Planeten aus Mondbahn</span>
+      <span class="pts">/6 P</span>
+    </h2>
+
+    <div class="q">
+      Ein Mond umkreist einen unbekannten Planeten auf einer (nahezu) kreisförmigen Bahn.
+      <br>
+      Bahnradius (Abstand zum Planetenzentrum): \(r = 7{,}00\cdot 10^{7}\,\mathrm{m}\)
+      <br>
+      Umlaufzeit: \(T = 5{,}25\,\mathrm{h}\)
+      <br>
+      (Nutze \(G\) und Planetenmassen aus der Formelsammlung.)
+    </div>
+
+    <div class="q"><b>8a)</b> Welche Masse \(M\) hat der Planet ungefähr?</div>
+    <ul class="options">
+      <li><label><input type="radio" name="t8a" value="A"> \(M\approx 5{,}68\cdot 10^{26}\,\mathrm{kg}\)</label></li>
+      <li><label><input type="radio" name="t8a" value="B"> \(M\approx 1{,}03\cdot 10^{26}\,\mathrm{kg}\)</label></li>
+      <li><label><input type="radio" name="t8a" value="C"> \(M\approx 1{,}90\cdot 10^{27}\,\mathrm{kg}\)</label></li>
+      <li><label><input type="radio" name="t8a" value="D"> \(M\approx 5{,}68\cdot 10^{24}\,\mathrm{kg}\)</label></li>
+    </ul>
+
+    <div class="q"><b>8b)</b> Welcher Planet passt dazu am besten?</div>
+    <ul class="options">
+      <li><label><input type="radio" name="t8b" value="A"> Saturn</label></li>
+      <li><label><input type="radio" name="t8b" value="B"> Neptun</label></li>
+      <li><label><input type="radio" name="t8b" value="C"> Jupiter</label></li>
+      <li><label><input type="radio" name="t8b" value="D"> Uranus</label></li>
+    </ul>
+
+    <button type="button" class="checkBtn">Antwort prüfen</button>
+    <div class="feedback"></div>
+
+    <div class="solution">
+      <div class="title">Musterlösung (detailliert)</div>
+      <ol>
+        <li>Umrechnen der Umlaufzeit:
+          \[
+            T = 5{,}25\,\mathrm{h} = 5{,}25\cdot 3600\,\mathrm{s} = 18900\,\mathrm{s}
+          \]
+        </li>
+        <li>Physikalischer Zusammenhang (Kreisbahn):
+          <ul>
+            <li>Zentripetalkraft: \(\;F_Z=\dfrac{m v^2}{r}\)</li>
+            <li>Gravitationskraft: \(\;F_G=G\,\dfrac{m M}{r^2}\)</li>
+            <li>Für die Kreisbahn gilt: \(\;F_Z=F_G\)</li>
+          </ul>
+          Daraus folgt (nach Umformen) die Standardformel:
+          \[
+            M=\frac{4\pi^2 r^3}{G T^2}
+          \]
+        </li>
+        <li>Einsetzen (mit \(G=6{,}67\cdot 10^{-11}\,\mathrm{N\,m^2/kg^2}\)):
+          \[
+            M=\frac{4\pi^2\,(7{,}00\cdot 10^{7}\,\mathrm{m})^3}{(6{,}67\cdot 10^{-11})\,(18900\,\mathrm{s})^2}
+          \]
+          Zwischenschritte:
+          \[
+            r^3=(7{,}00\cdot 10^7)^3=343\cdot 10^{21}=3{,}43\cdot 10^{23}\,\mathrm{m^3}
+          \]
+          \[
+            4\pi^2\approx 39{,}48
+            \quad\Rightarrow\quad
+            4\pi^2 r^3 \approx 39{,}48\cdot 3{,}43\cdot 10^{23}\approx 1{,}35\cdot 10^{25}
+          \]
+          \[
+            T^2=(18900)^2=3{,}57\cdot 10^8\,\mathrm{s^2}
+            \quad\Rightarrow\quad
+            G T^2 \approx 6{,}67\cdot 10^{-11}\cdot 3{,}57\cdot 10^8\approx 2{,}38\cdot 10^{-2}
+          \]
+          \[
+            M\approx \frac{1{,}35\cdot 10^{25}}{2{,}38\cdot 10^{-2}}
+            \approx 5{,}68\cdot 10^{26}\,\mathrm{kg}
+          \]
+        </li>
+        <li>Zuordnung: In der Formelsammlung liegt diese Masse bei <b>Saturn</b> (Größenordnung \(5{,}7\cdot 10^{26}\,\mathrm{kg}\)).</li>
+      </ol>
+      <div class="note">Wichtig: Zeit immer in Sekunden einsetzen, sonst kommt eine falsche Größenordnung heraus.</div>
     </div>
   </div>
 
   <div class="footer">
-    Tipp: Du kannst das Blatt auch als PDF speichern: <b>Strg+P</b> → „Als PDF speichern“.
+    PDF: <b>Strg+P</b> → „Als PDF speichern“.
   </div>
 
 </div>
@@ -350,20 +520,24 @@
   const totalPts = cards.reduce((s,c)=>s + Number(c.dataset.points||0), 0);
   document.getElementById('totalPts').textContent = totalPts;
 
-  // ---- Richtige Antworten (keine Freitexte, nur MC) ----
-  // Pro Aufgabe: array von (name -> correctValue)
+  const totalTasks = cards.length;
+  document.getElementById('taskTotal').textContent = totalTasks;
+  document.getElementById('doneTotal').textContent = totalTasks;
+
+  // ---- Richtige Antworten (MC) ----
   const key = {
     1: { t1a: "B", t1b: "A" },
     2: { t2a: "B", t2b: "A", t2c: "B" },
     3: { t3a: "A", t3b: "D" },
     4: { t4a: "B", t4b: "A" },
     5: { t5:  "B" },
-    6: { t6a: "B", t6b: "A" },
-    7: { t7:  "B" }
+    6: { t6a: "A", t6b: "A", t6c: "C" },
+    7: { t7:  "B" },
+    8: { t8a: "A", t8b: "A" }
   };
 
   // ---- Zustand ----
-  const state = {}; // taskId -> { attempts, done, awarded }
+  const state = {};
   cards.forEach(c=>{
     const id = Number(c.dataset.task);
     state[id] = { attempts: 0, done: false, awarded: 0 };
@@ -375,7 +549,6 @@
   }
 
   function lockTask(card){
-    // disable all radios & button
     card.querySelectorAll('input[type="radio"]').forEach(r => r.disabled = true);
     const btn = card.querySelector('.checkBtn');
     if(btn) btn.disabled = true;
@@ -403,15 +576,14 @@
 
     if(state[taskId].done) return;
 
-    // Check if all required radios selected
-    const required = Object.keys(key[taskId]);
+    const required = Object.keys(key[taskId] || {});
     const missing = required.filter(n => getSelectedValue(n) === null);
+
     if(missing.length){
       fb.innerHTML = `<span class="hint">Bitte alle Teilantworten auswählen.</span>`;
       return;
     }
 
-    // Evaluate correctness
     const wrong = [];
     required.forEach(n=>{
       const got = getSelectedValue(n);
@@ -420,7 +592,6 @@
     });
 
     if(wrong.length === 0){
-      // correct -> award full points
       state[taskId].done = true;
       state[taskId].awarded = points;
       fb.innerHTML = `<span class="ok">Richtig.</span> Punkte: <b>${points}</b>`;
@@ -430,9 +601,7 @@
       return;
     }
 
-    // wrong attempt
     state[taskId].attempts += 1;
-
     if(state[taskId].attempts >= 3){
       state[taskId].done = true;
       state[taskId].awarded = 0;
